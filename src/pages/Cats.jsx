@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useCats } from '../hooks/useCats.js';
 import CatCard from '../components/CatCard.jsx';
+import CatCardSkeleton from '../components/CatCardSkeleton.jsx';
 import Pagination from '../components/Pagination.jsx';
 import '../styles/cats.css';
 
@@ -56,9 +57,18 @@ export default function Cats() {
         />
       </search>
 
-      <section className="cat-grid" aria-label="Cat list">
+      <section
+        className="cat-grid"
+        aria-label="Cat list"
+        aria-busy={status === 'loading'}
+      >
+        {/* Skeleton placeholders while loading – one per expected card. */}
+        {status === 'loading' &&
+          Array.from({ length: PAGE_SIZE }).map((_, i) => (
+            <CatCardSkeleton key={i} />
+          ))}
+
         {/* Status message */}
-        {status === 'loading' && <p className="cats-status">Loading cats…</p>}
         {status === 'error' && (
           <p className="cats-status">Could not load cats. Please try again later.</p>
         )}

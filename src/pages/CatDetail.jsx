@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useCats } from '../hooks/useCats.js';
 import { useCart } from '../context/CartContext.jsx';
+import CatDetailSkeleton from '../components/CatDetailSkeleton.jsx';
 import '../styles/cat-detail.css';
 
 // ------------------------------------------------------------
@@ -21,7 +22,7 @@ export default function CatDetail() {
 
   // Render guards while data is still loading or if it failed.
   if (status === 'loading') {
-    return <p className="cats-status">Loading…</p>;
+    return <CatDetailSkeleton />;
   }
   if (status === 'error') {
     return <p className="cats-status">Could not load cats. Please try again later.</p>;

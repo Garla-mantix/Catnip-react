@@ -125,6 +125,50 @@
   font-size: 1rem;
 }
 
+/* ===== Cat card skeleton ===== */
+.cat-card-skeleton {
+  pointer-events: none;
+}
+
+.skeleton-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+.skeleton-line {
+  height: 0.7rem;
+}
+
+.skeleton-title {
+  width: 55%;
+  height: 1.1rem;
+  margin-bottom: 0.55rem;
+}
+
+.skeleton-origin {
+  width: 35%;
+  height: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.skeleton-label {
+  width: 40%;
+  height: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.skeleton-value {
+  width: 75%;
+  height: 0.78rem;
+}
+
+.skeleton-btn {
+  flex: 1;
+  height: 2.3rem;
+  border-radius: var(--pill);
+}
+
 /* ===== Pagination ===== */
 .pagination {
   display: flex;
