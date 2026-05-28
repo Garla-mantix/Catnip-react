@@ -9,7 +9,13 @@ export default function Home() {
         <h1><span>Catnip</span></h1>
         <p className="hero-slogan">We're crazy about cats</p>
         <p>Explore our selection of breeds from around the world and find your new best friend.</p>
-        <Link to="/cats" className="btn btn-primary">Explore our cats</Link>
+        <Link
+          to="/cats"
+          className="btn btn-primary"
+          onClick={() => window.scrollTo(0, 0)}
+        >
+          Explore our cats
+        </Link>
       </section>
 
       {/* Feature Cards. */}
