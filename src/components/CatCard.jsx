@@ -44,19 +44,21 @@ export default function CatCard({ cat }) {
 
   return (
     <article className="cat-card">
-      {/* Placeholder fallback. */}
-      {imgState === 'placeholder' ? (
-        <div className="cat-card-image-placeholder" aria-hidden="true">🐱</div>
-      ) : (
-        /* Imgage with onError handler to implement the fallback chain. */
-        <img
-          src={`https://cdn2.thecatapi.com/images/${refId}.${imgState}`}
-          alt={cat.name}
-          className="cat-card-image"
-          loading="lazy"
-          onError={handleError}
-        />
-      )}
+      {/* Image (or placeholder) that links to the detail page. */}
+      <Link to={`/cats/${cat.id}`} className="cat-card-image-link">
+        {imgState === 'placeholder' ? (
+          <div className="cat-card-image-placeholder" aria-hidden="true">🐱</div>
+        ) : (
+          /* Image with onError handler to implement the fallback chain. */
+          <img
+            src={`https://cdn2.thecatapi.com/images/${refId}.${imgState}`}
+            alt={cat.name}
+            className="cat-card-image"
+            loading="lazy"
+            onError={handleError}
+          />
+        )}
+      </Link>
       {/* Card body with name, origin, temperament and life span */}
       <div className="cat-card-body">
         <h2>{cat.name}</h2>
