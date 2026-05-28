@@ -2,10 +2,24 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 
+// ------------------------------------------------------------
+// Top navigation bar. Shown on every page via <Layout />.
+//
+// Two pieces of dynamic state:
+//   open  – whether the mobile hamburger menu is expanded.
+//   count – number of items in the cart, pulled from Context so
+//           the badge updates automatically whenever any page
+//           calls addItem() or removeItem().
+//
+// NavLink adds an "active" class to the current route's link;
+// CSS picks that up to highlight the current page.
+// ------------------------------------------------------------
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { count } = useCart();
 
+  // Helper used by every link – tapping a link on mobile should
+  // also close the menu so it doesn't stay covering the page.
   const close = () => setOpen(false);
 
   return (
@@ -16,6 +30,7 @@ export default function Navbar() {
         </Link>
       </div>
 
+      {/* Hamburger button – only visible on small screens */}
       <button
         className="nav-toggle"
         aria-label="Menu"
@@ -24,6 +39,7 @@ export default function Navbar() {
         <span className="hamburger" />
       </button>
 
+      {/* Navigation links. */}
       <nav>
         <ul className={`nav-links${open ? ' open' : ''}`}>
           <li>
