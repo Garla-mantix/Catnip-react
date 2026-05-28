@@ -1,0 +1,114 @@
+/* ===== Empty cart ===== */
+.cart-empty {
+  text-align: center;
+  padding: 4.5rem 2rem;
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.cart-empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.cart-empty h2 {
+  font-family: var(--font);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.cart-empty p {
+  color: var(--text-muted);
+  margin: 0 auto 1.75rem;
+  max-width: 42ch;
+  line-height: 1.6;
+}
+
+/* ===== Cart items ===== */
+.cart-items {
+  margin-bottom: 2rem;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+  transition: box-shadow var(--transition);
+}
+
+.cart-item:hover {
+  box-shadow: var(--shadow);
+}
+
+.cart-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.cart-item-placeholder {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(145deg, #FFF0E8 0%, #FFDDCC 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-info h3 {
+  font-family: var(--font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.cart-item-info p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.btn-remove {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font);
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.btn-remove:hover {
+  border-color: #DC2626;
+  color: #DC2626;
+}
+
+/* ===== Checkout bar ===== */
+.cart-checkout {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
